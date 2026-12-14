@@ -15,7 +15,7 @@ Gedeelde vorm, gedrag en iconen voor de apps van Massaer Digital: **Shifora**, *
 
 | Onderdeel | Wat |
 |---|---|
-| `Icoon` | 96 lijniconen (samengevoegd uit Shifora en Zendbrief). Een Zendbrief-naam die samenviel met een Shifora-icoon blijft als alias bestaan (`prullenbak` → `vuilbak`, `sluiten` → `kruis`, …). |
+| `Icoon` | 98 lijniconen (samengevoegd uit Shifora en Zendbrief). Een Zendbrief-naam die samenviel met een Shifora-icoon blijft als alias bestaan (`prullenbak` → `vuilbak`, `sluiten` → `kruis`, …). |
 | `Knop` | soort `primair` / `tweede` / `gevaar` / `stil`, maat `klein` / `gewoon` / `groot`, `icoon`, `bezig` + `bezigTekst`, `volgFormulier` (bezig tijdens een server action) |
 | `knopKlassen()` | dezelfde klassen voor een link die als knop oogt |
 | `IcoonKnop` | enkel een icoon; `label` is verplicht |
@@ -66,7 +66,7 @@ De stijlgids moet via een webserver geopend worden, niet als losse file:// (bv. 
 De repo is publiek (enkel UI-code en iconen, geen geheimen). Een app installeert een vaste versie via een git-tag; npm bouwt het pakket bij de installatie (`prepare`):
 
 ```bash
-npm i github:bmassaer/massaer-ui#v0.1.0
+npm i github:bmassaer/massaer-ui#v0.1.1
 ```
 
 Een nieuwe versie: `version` in package.json ophogen, een tag `vX.Y.Z` zetten en pushen, en in de app de tag in package.json aanpassen. Een app stapt dus pas over als je dat wil.

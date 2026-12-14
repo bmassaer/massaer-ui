@@ -100,6 +100,9 @@ export const ICONEN = {
   'kopieer': <><rect x="8" y="8" width="13" height="13" rx="2" /><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" /></>,
   'formulier': <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9h10" /><path d="M7 13h6" /><path d="M7 16.5h3" /></>,
   'feedback': <><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z" /><path d="M8 9h8" /><path d="M8 12.5h5" /></>,
+  // Pijlen om iets te verschuiven (uit Zendpost, 14 december 2026)
+  'pijl-links': <><path d="M15 18l-6-6 6-6" /></>,
+  'pijl-rechts': <><path d="M9 18l6-6-6-6" /></>,
 } satisfies Record<string, ReactNode>;
 
 export const ALIASSEN = {
