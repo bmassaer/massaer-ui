@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, type ReactNode } from 'react';
-import { IcoonKnop } from './Knop';
+import { IcoonKnop } from './Knop.js';
 
 export type VensterProps = {
   open: boolean;

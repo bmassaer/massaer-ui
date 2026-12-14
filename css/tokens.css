@@ -21,6 +21,9 @@
 
   --md-goed: #15803d;
 
+  /* Knop "tweede" (omlijnd): kleur van tekst en rand */
+  --md-tweede-tekst: var(--md-tekst);
+
   /* Tekst en vlakken */
   --md-tekst: #111827;
   --md-tekst-zacht: #6b7280;

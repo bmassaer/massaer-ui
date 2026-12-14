@@ -1,11 +1,12 @@
-/* Zendpost: sober navy, licht afgerond, volle rode knop bij gevaar. */
+/* Zendpost: huisstijl zoals Zendbrief (papier, crème vlakken, schreefkoppen, hoekig), in petrol. */
 .thema-zendpost {
-  --md-accent: #0b1f3a; --md-accent-tekst: #ffffff;
-  --md-gevaar: #b91c1c; --md-gevaar-vulling: var(--md-gevaar); --md-gevaar-vulling-tekst: #ffffff;
-  --md-goed: #15803d;
-  --md-tekst: #0f172a; --md-tekst-zacht: #64748b; --md-rand: #e2e8f0;
-  --md-vlak: #ffffff; --md-vlak-alt: #f8fafc;
-  --md-hoek: 8px; --md-hoek-knop: 6px; --md-icoon-lijn: 2;
-  --md-lettertype: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --pagina: #ffffff;
+  --md-accent: #17585c; --md-accent-tekst: #ffffff; --md-tweede-tekst: var(--md-accent);
+  --md-gevaar: #8a1c1c; --md-gevaar-vulling: var(--md-gevaar); --md-gevaar-vulling-tekst: #ffffff;
+  --md-goed: #2f5d34;
+  --md-tekst: #1a1a1a; --md-tekst-zacht: #5a5a5a; --md-rand: #d9d4c8;
+  --md-vlak: #fffdf8; --md-vlak-alt: #f1efea;
+  --md-hoek: 0; --md-hoek-knop: 0; --md-icoon-lijn: 2;
+  --md-lettertype: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --md-lettertype-titel: Georgia, 'Times New Roman', serif;
+  --pagina: #efeae0;
 }

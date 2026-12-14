@@ -37,10 +37,10 @@
   .md-knop--klein { padding: 0.3em 0.75em; font-size: 0.85rem; }
   .md-knop--groot { padding: 0.65em 1.3em; font-size: 1rem; }
 
-  /* tweede: omlijnd in de hoofdkleur */
+  /* tweede: omlijnd, in --md-tweede-tekst (standaard de tekstkleur) */
   .md-knop--tweede {
     background-color: transparent;
-    color: var(--md-tekst);
+    color: var(--md-tweede-tekst);
     box-shadow: inset 0 0 0 1px currentColor;
   }
   .md-knop--tweede:hover:not(:disabled) { background-color: var(--md-vlak-alt); color: var(--md-accent); }

@@ -1,5 +1,5 @@
 import type { SVGProps } from 'react';
-import { ALIASSEN, ICONEN } from './iconen-set';
+import { ALIASSEN, ICONEN } from './iconen-set.js';
 
 export type IcoonNaam = keyof typeof ICONEN | keyof typeof ALIASSEN;
 

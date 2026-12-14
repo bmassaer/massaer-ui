@@ -61,16 +61,20 @@ npm run stijlgids   # stijlgids/uit/index.html: alles in de drie thema's naast e
 
 De stijlgids moet via een webserver geopend worden, niet als losse file:// (bv. `python3 -m http.server 4173 -d stijlgids/uit`).
 
-## Installeren in de apps (nog te beslissen)
+## Installeren in een app
 
-De repo is privé. Voor Vercel zijn er twee wegen:
-1. **GitHub Packages**: publiceren als `@massaer/ui`, met een token in `.npmrc` als omgevingsvariabele in elk Vercel-project.
-2. **git-afhankelijkheid** (`"@massaer/ui": "github:bmassaer/massaer-ui#v0.1.0"`), met een token in de install-stap.
+De repo is publiek (enkel UI-code en iconen, geen geheimen). Een app installeert een vaste versie via een git-tag; npm bouwt het pakket bij de installatie (`prepare`):
+
+```bash
+npm i github:bmassaer/massaer-ui#v0.1.0
+```
+
+Een nieuwe versie: `version` in package.json ophogen, een tag `vX.Y.Z` zetten en pushen, en in de app de tag in package.json aanpassen. Een app stapt dus pas over als je dat wil.
 
 ## Volgorde van invoeren
 
 Zie de inventaris (14 december 2026):
-1. Zendpost: tekstlinks voor verwijderen worden vuilbakjes met bevestiging. De kleuren blijven navy.
+1. Zendpost: tekstlinks voor verwijderen worden vuilbakjes met bevestiging. De kleuren blijven petrol.
 2. Zendbrief: de eigen `iconen.tsx`, `bevestig-venster.tsx`, `wacht-knop.tsx` en `melding.tsx` maken plaats voor het pakket. De krantenstijl blijft via de tokens.
 3. Shifora: eerst `confirm()` (46×) vervangen door `BevestigKnop` met `annuleerSoort="gevaar"`. Daarna, enkel na een voorstel, de knopvarianten saneren.
 

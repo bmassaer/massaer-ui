@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { IcoonKnop, Knop, type KnopMaat, type KnopSoort } from './Knop';
-import type { IcoonNaam } from './Icoon';
-import { Venster } from './Venster';
+import { IcoonKnop, Knop } from './Knop.js';
+import type { KnopMaat, KnopSoort } from './klassen.js';
+import type { IcoonNaam } from './Icoon.js';
+import { Venster } from './Venster.js';
 
 export type BevestigKnopProps = {
   /** Naam van de knop (tekst, of aria-label/title als alleenIcoon). */
