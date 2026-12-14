@@ -1,0 +1,38 @@
+/* Thematokens van @massaer/ui.
+   De componenten kleuren enkel met deze tokens. Elke app vult ze zelf in (eigen kleuren, eigen hoeken),
+   meestal door ze naar haar eigen variabelen te laten wijzen, bv. --md-accent: var(--accent).
+   Hieronder staan neutrale standaardwaarden voor wat een app niet invult. Zie stijlgids/themas/ voor
+   de invulling van Shifora, Zendbrief en Zendpost. */
+:root {
+  /* Hoofdkleur: hoofdknop, focusrand, gekozen tab */
+  --md-accent: #1f3a6e;
+  --md-accent-hover: color-mix(in srgb, var(--md-accent) 85%, black);
+  --md-accent-tekst: #ffffff;
+
+  /* Gevaar: verwijderen, weigeren, annuleren.
+     De knop "gevaar" is standaard omlijnd (geen vulling) en vult zich bij muisaanwijzing.
+     Wil een app een volle rode knop, zet dan --md-gevaar-vulling op var(--md-gevaar) en
+     --md-gevaar-vulling-tekst op #fff. */
+  --md-gevaar: #b91c1c;
+  --md-gevaar-hover: color-mix(in srgb, var(--md-gevaar) 85%, black);
+  --md-gevaar-inkt: var(--md-gevaar);
+  --md-gevaar-vulling: transparent;
+  --md-gevaar-vulling-tekst: var(--md-gevaar-inkt);
+
+  --md-goed: #15803d;
+
+  /* Tekst en vlakken */
+  --md-tekst: #111827;
+  --md-tekst-zacht: #6b7280;
+  --md-rand: #d1d5db;
+  --md-vlak: #ffffff;
+  --md-vlak-alt: #f3f4f6;
+  --md-achtergrond-venster: rgba(0, 0, 0, 0.4);
+
+  /* Vorm */
+  --md-hoek: 8px;          /* kaartjes, vensters */
+  --md-hoek-knop: 6px;     /* knoppen; 9999px = pilvorm */
+  --md-lettertype: inherit;
+  --md-lettertype-titel: inherit;
+  --md-icoon-lijn: 2;      /* lijndikte van de iconen */
+}

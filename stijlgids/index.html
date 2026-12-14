@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stijlgids @massaer/ui</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/componenten.css">
+<link rel="stylesheet" href="../themas/shifora.css">
+<link rel="stylesheet" href="../themas/zendbrief.css">
+<link rel="stylesheet" href="../themas/zendpost.css">
+<style>
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #e5e7eb; }
+  header { padding: 16px 24px; }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 4px 0 0; color: #4b5563; }
+  .kolommen { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; padding: 0 12px; }
+  .kolom { background: var(--pagina); color: var(--md-tekst); font-family: var(--md-lettertype); padding: 16px 20px; border-radius: 6px; }
+  .kolom h2 { margin: 0 0 8px; font-family: var(--md-lettertype-titel); font-size: 18px; }
+  .kolom h3 { margin: 18px 0 8px; font-size: 13px; color: var(--md-tekst-zacht); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .rij { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .melding { min-height: 1.5em; color: var(--md-goed); margin: 8px 0 0; }
+  .iconen { margin: 12px; }
+  .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px; }
+  figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; background: var(--md-vlak); border-radius: 6px; }
+  figcaption { font-size: 12px; text-align: center; color: var(--md-tekst-zacht); }
+</style>
+</head>
+<body>
+<header><h1>Stijlgids @massaer/ui</h1><p>Zelfde vorm en gedrag, eigen kleuren per app. Klik gerust: de vensters werken.</p></header>
+<div id="app"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* Zendpost: sober navy, licht afgerond, volle rode knop bij gevaar. */
+.thema-zendpost {
+  --md-accent: #0b1f3a; --md-accent-tekst: #ffffff;
+  --md-gevaar: #b91c1c; --md-gevaar-vulling: var(--md-gevaar); --md-gevaar-vulling-tekst: #ffffff;
+  --md-goed: #15803d;
+  --md-tekst: #0f172a; --md-tekst-zacht: #64748b; --md-rand: #e2e8f0;
+  --md-vlak: #ffffff; --md-vlak-alt: #f8fafc;
+  --md-hoek: 8px; --md-hoek-knop: 6px; --md-icoon-lijn: 2;
+  --md-lettertype: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --pagina: #ffffff;
+}

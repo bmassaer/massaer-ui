@@ -1,0 +1,19 @@
+/* Shifora: bootst de huidige look na (groene pilknoppen, rood omlijnd vuilbakje). In de app zelf
+   wijzen de tokens naar de bestaande variabelen: --md-accent: var(--accent); enz. */
+.thema-shifora {
+  --md-accent: #2e744b; --md-accent-hover: #275f3e; --md-accent-tekst: #ffffff;
+  --md-gevaar: #c0392b; --md-gevaar-hover: #a93226; --md-gevaar-inkt: #b03a2e;
+  --md-goed: #15803d;
+  --md-tekst: #152019; --md-tekst-zacht: #5b675e; --md-rand: #dce4dc;
+  --md-vlak: #ffffff; --md-vlak-alt: #ebf3ed;
+  --md-hoek: 12px; --md-hoek-knop: 9999px; --md-icoon-lijn: 1.75;
+  --md-lettertype: Inter, Arial, Helvetica, sans-serif; --md-lettertype-titel: var(--md-lettertype);
+  --pagina: #f6f8f5;
+}
+.thema-shifora.donker {
+  --md-accent: #4d8062; --md-accent-hover: #3f6b4f;
+  --md-gevaar-hover: #d0473a; --md-gevaar-inkt: #f08a7e;
+  --md-tekst: #eef2ec; --md-tekst-zacht: #9aa99e; --md-rand: #2a3e31;
+  --md-vlak: #0f1b14; --md-vlak-alt: #182a20;
+  --pagina: #0f1b14;
+}

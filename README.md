@@ -1,0 +1,77 @@
+# @massaer/ui
+
+Gedeelde vorm, gedrag en iconen voor de apps van Massaer Digital: **Shifora**, **Zendbrief** en **Zendpost**.
+
+## Huisregels
+
+- **Elke app houdt haar eigen kleuren.** De componenten kleuren enkel met de tokens uit `css/tokens.css` (`--md-…`). Elke app vult die zelf in. Ook de hoeken (`--md-hoek`, `--md-hoek-knop`) en de lettertypes zijn per app.
+- **Shifora: geen grote layoutwijzigingen.** Daar standaardiseren we de logica: het bevestigingsvenster in plaats van `confirm()`, en overal dezelfde componenten. Het uitzicht blijft. Het Shifora-thema bootst de huidige look na. Een zichtbare wijziging van betekenis komt eerst als voorstel bij Bart.
+- **Verwijderen is altijd een vuilbakje** zonder tekst, met de naam in `aria-label` en `title`. Enkel de ja-knop in het bevestigingsvenster heeft tekst.
+- **Bevestigen gebeurt nooit met `confirm()`** van de browser. Sommige browsers geven daar stil "nee" terug, waardoor de klik niets deed. Gebruik `BevestigKnop` of `VerwijderKnop`.
+- **Geen vertaalbibliotheek in het pakket.** Teksten gaan als props mee (standaard in het Nederlands), zodat next-intl (Shifora), eigen labels (Zendbrief) en enkel NL (Zendpost) allemaal werken.
+- Kop, menu en paginalay-out worden bewust **niet** gedeeld. Daar zit de eigenheid van elke app.
+
+## Inhoud
+
+| Onderdeel | Wat |
+|---|---|
+| `Icoon` | 96 lijniconen (samengevoegd uit Shifora en Zendbrief). Een Zendbrief-naam die samenviel met een Shifora-icoon blijft als alias bestaan (`prullenbak` → `vuilbak`, `sluiten` → `kruis`, …). |
+| `Knop` | soort `primair` / `tweede` / `gevaar` / `stil`, maat `klein` / `gewoon` / `groot`, `icoon`, `bezig` + `bezigTekst`, `volgFormulier` (bezig tijdens een server action) |
+| `knopKlassen()` | dezelfde klassen voor een link die als knop oogt |
+| `IcoonKnop` | enkel een icoon; `label` is verplicht |
+| `Venster` | modaal venster op `<dialog>` (`open` / `onSluit`) |
+| `BevestigKnop` | vraagt eerst, voert dan uit: `onBevestig` (mag async) of, zonder `onBevestig`, verstuurt het omringende formulier |
+| `VerwijderKnop` | rood vuilbakje; met `vraag` eerst een bevestigingsvenster, zonder `vraag` meteen `onKlik` |
+
+## Gebruik in een app
+
+```css
+/* globals.css van de app */
+@import "@massaer/ui/tokens.css";
+@import "@massaer/ui/componenten.css";
+
+:root {
+  --md-accent: var(--accent);   /* naar de eigen variabelen van de app laten wijzen */
+  --md-gevaar: var(--bad);
+  --md-hoek-knop: 0;
+  /* … zie stijlgids/themas/ voor de volledige invulling per app */
+}
+```
+
+```tsx
+import { VerwijderKnop, Knop } from '@massaer/ui';
+
+<form action={verwijderPost}>
+  <input type="hidden" name="id" value={post.id} />
+  <VerwijderKnop label="Verwijder deze post" vraag="Deze post verwijderen?" bezigTekst="Bezig met verwijderen…" />
+</form>
+```
+
+Alles staat in `@layer components`. Daardoor winnen de eigen CSS van de app en de Tailwind-utilities in Shifora altijd: `className="mt-2"` naast een knop werkt dus gewoon.
+
+## Ontwikkelen
+
+```bash
+npm install
+npm test            # vitest
+npm run typecheck
+npm run build       # dist/
+npm run stijlgids   # stijlgids/uit/index.html: alles in de drie thema's naast elkaar
+```
+
+De stijlgids moet via een webserver geopend worden, niet als losse file:// (bv. `python3 -m http.server 4173 -d stijlgids/uit`).
+
+## Installeren in de apps (nog te beslissen)
+
+De repo is privé. Voor Vercel zijn er twee wegen:
+1. **GitHub Packages**: publiceren als `@massaer/ui`, met een token in `.npmrc` als omgevingsvariabele in elk Vercel-project.
+2. **git-afhankelijkheid** (`"@massaer/ui": "github:bmassaer/massaer-ui#v0.1.0"`), met een token in de install-stap.
+
+## Volgorde van invoeren
+
+Zie de inventaris (14 december 2026):
+1. Zendpost: tekstlinks voor verwijderen worden vuilbakjes met bevestiging. De kleuren blijven navy.
+2. Zendbrief: de eigen `iconen.tsx`, `bevestig-venster.tsx`, `wacht-knop.tsx` en `melding.tsx` maken plaats voor het pakket. De krantenstijl blijft via de tokens.
+3. Shifora: eerst `confirm()` (46×) vervangen door `BevestigKnop` met `annuleerSoort="gevaar"`. Daarna, enkel na een voorstel, de knopvarianten saneren.
+
+Nog niet in het pakket: `Melding`, `Tabs`, `KopieerKnop`, `Schakelaar`, `Veld`.
