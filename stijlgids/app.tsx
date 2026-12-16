@@ -2,16 +2,17 @@ import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BevestigKnop, ICOONNAMEN, ALIASSEN, Icoon, IcoonKnop, Knop, VerwijderKnop, type KnopSoort } from '../src';
 
-const THEMAS = [
-  { klasse: 'thema-shifora', naam: 'Shifora' },
-  { klasse: 'thema-shifora donker', naam: 'Shifora (donker)' },
+const THEMAS: { klasse: string; naam: string; annuleerSoort?: KnopSoort }[] = [
+  // Shifora: Annuleren is rood (huisregel)
+  { klasse: 'thema-shifora', naam: 'Shifora', annuleerSoort: 'gevaar' },
+  { klasse: 'thema-shifora donker', naam: 'Shifora (donker)', annuleerSoort: 'gevaar' },
   { klasse: 'thema-zendbrief', naam: 'Zendbrief' },
   { klasse: 'thema-zendpost', naam: 'Zendpost' },
 ];
 const SOORTEN: KnopSoort[] = ['primair', 'tweede', 'gevaar', 'stil'];
 const wacht = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 
-function Kolom({ klasse, naam }: { klasse: string; naam: string }) {
+function Kolom({ klasse, naam, annuleerSoort }: { klasse: string; naam: string; annuleerSoort?: KnopSoort }) {
   const [melding, setMelding] = useState('');
   return (
     <section className={`kolom ${klasse}`}>
@@ -41,7 +42,7 @@ function Kolom({ klasse, naam }: { klasse: string; naam: string }) {
       <h3>Bevestigen</h3>
       <div className="rij">
         <VerwijderKnop label="Verwijder deze post" vraag="Deze post verwijderen?" uitleg="Dit kan niet ongedaan gemaakt worden."
-          bezigTekst="Bezig met verwijderen…" onBevestig={async () => { await wacht(1200); setMelding('Post verwijderd'); }} />
+          bezigTekst="Bezig met verwijderen…" annuleerSoort={annuleerSoort} onBevestig={async () => { await wacht(1200); setMelding('Post verwijderd'); }} />
         <BevestigKnop label="Publiceren" vraag="Nu publiceren?" soort="primair" onBevestig={() => setMelding('Gepubliceerd')} />
         <BevestigKnop label="Weigeren" vraag="Deze aanvraag weigeren?" soort="gevaar" maat="klein" onBevestig={() => setMelding('Geweigerd')} />
       </div>

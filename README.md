@@ -22,6 +22,8 @@ Gedeelde vorm, gedrag en iconen voor de apps van Massaer Digital: **Shifora**, *
 | `Venster` | modaal venster op `<dialog>` (`open` / `onSluit`) |
 | `BevestigKnop` | vraagt eerst, voert dan uit: `onBevestig` (mag async) of, zonder `onBevestig`, verstuurt het omringende formulier |
 | `VerwijderKnop` | rood vuilbakje; met `vraag` eerst een bevestigingsvenster, zonder `vraag` meteen `onKlik` |
+| `BevestigBron` + `useBevestig()` | één bevestigingsvenster voor de hele app, als vervanger van `confirm()`: `if (await bevestig({ vraag, gevaar: true })) …`. Zonder bron valt het terug op `confirm()`. |
+| `useBevestigFormulier()` | voor `onSubmit`: houdt het versturen tegen, vraagt, en verstuurt na ja opnieuw met dezelfde knop |
 
 ## Gebruik in een app
 
@@ -68,7 +70,7 @@ De stijlgids moet via een webserver geopend worden, niet als losse file:// (bv. 
 De repo is publiek (enkel UI-code en iconen, geen geheimen). Een app installeert een vaste versie via een git-tag; npm bouwt het pakket bij de installatie (`prepare`):
 
 ```bash
-npm i github:bmassaer/massaer-ui#v0.1.3
+npm i github:bmassaer/massaer-ui#v0.2.0
 ```
 
 Een nieuwe versie: `version` in package.json ophogen, een tag `vX.Y.Z` zetten en pushen, en in de app de tag in package.json aanpassen. Een app stapt dus pas over als je dat wil.
