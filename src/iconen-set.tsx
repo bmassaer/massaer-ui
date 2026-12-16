@@ -103,9 +103,12 @@ export const ICONEN = {
   // Pijlen om iets te verschuiven (uit Zendpost, 14 december 2026)
   'pijl-links': <><path d="M15 18l-6-6 6-6" /></>,
   'pijl-rechts': <><path d="M9 18l6-6-6-6" /></>,
+  // Pijl met steel ("volgende", "ga naar"), uit Zendbrief (pijlRechts)
+  'pijl': <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
 } satisfies Record<string, ReactNode>;
 
 export const ALIASSEN = {
+  'pijlRechts': 'pijl',
   'afmelden': 'afmeld',
   'bewerken': 'potlood',
   'prullenbak': 'vuilbak',

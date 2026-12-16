@@ -15,7 +15,7 @@ Gedeelde vorm, gedrag en iconen voor de apps van Massaer Digital: **Shifora**, *
 
 | Onderdeel | Wat |
 |---|---|
-| `Icoon` | 98 lijniconen (samengevoegd uit Shifora en Zendbrief). Een Zendbrief-naam die samenviel met een Shifora-icoon blijft als alias bestaan (`prullenbak` → `vuilbak`, `sluiten` → `kruis`, …). |
+| `Icoon` | 99 lijniconen (samengevoegd uit Shifora en Zendbrief). Een Zendbrief-naam die samenviel met een Shifora-icoon blijft als alias bestaan (`prullenbak` → `vuilbak`, `sluiten` → `kruis`, …). |
 | `Knop` | soort `primair` / `tweede` / `gevaar` / `stil`, maat `klein` / `gewoon` / `groot`, `icoon`, `bezig` + `bezigTekst`, `volgFormulier` (bezig tijdens een server action) |
 | `knopKlassen()` | dezelfde klassen voor een link die als knop oogt |
 | `IcoonKnop` | enkel een icoon; `label` is verplicht |
@@ -47,6 +47,8 @@ import { VerwijderKnop, Knop } from '@massaer/ui';
 </form>
 ```
 
+**Valkuil:** stijl in de app geen kale `button`-elementen (`button { … }`, `input, button { font: inherit }`). Ongelaagde regels winnen altijd van een laag, ongeacht de specificiteit, en overschrijven dan de knopstijl van het pakket. Schrijf `button:not(.md-knop)` als de app nog eigen knoppen heeft.
+
 Alles staat in `@layer components`. Daardoor winnen de eigen CSS van de app en de Tailwind-utilities in Shifora altijd: `className="mt-2"` naast een knop werkt dus gewoon.
 
 ## Ontwikkelen
@@ -66,7 +68,7 @@ De stijlgids moet via een webserver geopend worden, niet als losse file:// (bv. 
 De repo is publiek (enkel UI-code en iconen, geen geheimen). Een app installeert een vaste versie via een git-tag; npm bouwt het pakket bij de installatie (`prepare`):
 
 ```bash
-npm i github:bmassaer/massaer-ui#v0.1.1
+npm i github:bmassaer/massaer-ui#v0.1.2
 ```
 
 Een nieuwe versie: `version` in package.json ophogen, een tag `vX.Y.Z` zetten en pushen, en in de app de tag in package.json aanpassen. Een app stapt dus pas over als je dat wil.

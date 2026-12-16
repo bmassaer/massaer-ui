@@ -1,6 +1,6 @@
 {
   "name": "@massaer/ui",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Gedeelde vorm, gedrag en iconen voor de apps van Massaer Digital (Shifora, Zendbrief, Zendpost). Elke app houdt haar eigen kleuren.",
   "private": true,
   "type": "module",
