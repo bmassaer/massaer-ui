@@ -47,7 +47,7 @@ import { VerwijderKnop, Knop } from '@massaer/ui';
 </form>
 ```
 
-**Valkuil:** stijl in de app geen kale `button`-elementen (`button { … }`, `input, button { font: inherit }`). Ongelaagde regels winnen altijd van een laag, ongeacht de specificiteit, en overschrijven dan de knopstijl van het pakket. Schrijf `button:not(.md-knop)` als de app nog eigen knoppen heeft.
+**Valkuil:** stijl in de app geen kale `button`- of `a`-elementen (`button { … }`, `input, button { font: inherit }`, `a { color: … }`). Ongelaagde regels winnen altijd van een laag, ongeacht de specificiteit, en overschrijven dan de knopstijl van het pakket. Schrijf `button:not(.md-knop)` en `a:not(.md-knop)` als de app zulke regels nodig heeft.
 
 Alles staat in `@layer components`. Daardoor winnen de eigen CSS van de app en de Tailwind-utilities in Shifora altijd: `className="mt-2"` naast een knop werkt dus gewoon.
 
