@@ -33,6 +33,13 @@
   --md-achtergrond-venster: rgba(0, 0, 0, 0.4);
 
   /* Vorm */
+  --md-knop-opvulling: 0.5em 1em;          /* padding van een knop, per maat */
+  --md-knop-opvulling-klein: 0.3em 0.75em;
+  --md-knop-opvulling-groot: 0.65em 1.3em;
+  --md-knop-grootte: 0.95rem;              /* tekstgrootte van een knop, per maat */
+  --md-knop-grootte-klein: 0.85rem;
+  --md-knop-grootte-groot: 1rem;
+  --md-knop-letterafstand: normal;
   --md-hoek: 8px;          /* kaartjes, vensters */
   --md-hoek-knop: 6px;     /* knoppen; 9999px = pilvorm */
   --md-lettertype: inherit;

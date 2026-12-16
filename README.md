@@ -68,7 +68,7 @@ De stijlgids moet via een webserver geopend worden, niet als losse file:// (bv. 
 De repo is publiek (enkel UI-code en iconen, geen geheimen). Een app installeert een vaste versie via een git-tag; npm bouwt het pakket bij de installatie (`prepare`):
 
 ```bash
-npm i github:bmassaer/massaer-ui#v0.1.2
+npm i github:bmassaer/massaer-ui#v0.1.3
 ```
 
 Een nieuwe versie: `version` in package.json ophogen, een tag `vX.Y.Z` zetten en pushen, en in de app de tag in package.json aanpassen. Een app stapt dus pas over als je dat wil.
