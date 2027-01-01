@@ -44,6 +44,7 @@ export const ICONEN = {
   'waarschuwing': <><path d="M10.3 4.2a2 2 0 0 1 3.4 0l7.6 13.1a2 2 0 0 1-1.7 3H4.4a2 2 0 0 1-1.7-3Z" /><path d="M12 9.5v4" /><circle cx="12" cy="16.8" r="1.05" fill="currentColor" stroke="none" /></>,
   'duim': <><path d="M7.5 10.5v10" /><path d="M3.5 10.5h4l3.8-7a2.3 2.3 0 0 1 3.2 2.6l-.8 4.4h5a2 2 0 0 1 2 2.4l-1.4 6.4a2 2 0 0 1-2 1.7H3.5Z" /></>,
   'gsm': <><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></>,
+  'computer': <><rect x="2.5" y="3.5" width="19" height="13" rx="2" /><path d="M8 20.5h8M12 16.5v4" /></>,
   'wereldbol': <><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.5 2.4 3.6 5.2 3.6 8.5S14.5 18.1 12 20.5M12 3.5C9.5 5.9 8.4 8.7 8.4 12s1.1 6.1 3.6 8.5" /></>,
   'geschiedenis': <><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5M12 7v5l3 2" /></>,
   'nieuw-gesprek': <><path d="M12 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6" /><path d="M18 15v6M15 18h6" /></>,
@@ -115,5 +116,7 @@ export const ALIASSEN = {
   'zoeken': 'vergrootglas',
   'sluiten': 'kruis',
   'let': 'waarschuwing',
-  'extern': 'externe-link'
+  'extern': 'externe-link',
+  'pc': 'computer',
+  'scherm': 'computer'
 } as const satisfies Record<string, keyof typeof ICONEN>;
