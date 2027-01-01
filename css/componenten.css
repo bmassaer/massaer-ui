@@ -277,7 +277,8 @@
     font: inherit; font-size: 0.9rem; font-variant-numeric: tabular-nums; cursor: pointer;
   }
   .md-kalender-dag--buiten { color: var(--md-tekst-zacht); opacity: 0.6; }
-  .md-kalender-dag:hover { background: var(--md-vlak-alt); }
+  .md-kalender-dag:hover:not(:disabled) { background: var(--md-vlak-alt); }
+  .md-kalender-dag:disabled { cursor: not-allowed; opacity: 0.3; text-decoration: line-through; }
   .md-kalender-dag[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--md-rand); font-weight: 600; }
   .md-kalender-dag[aria-pressed="true"] { background: var(--md-accent); color: var(--md-accent-tekst); font-weight: 600; opacity: 1; }
   .md-kalender-dag:focus-visible { outline: 2px solid var(--md-accent); outline-offset: 1px; }

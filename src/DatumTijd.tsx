@@ -21,6 +21,8 @@ import {
 export type DatumTijdTeksten = {
   datumVoorbeeld: string;
   ongeldigeDatum: string;
+  /** Met {min} = de vroegste dag. */
+  teVroeg: string;
   kalender: string;
   vorigeMaand: string;
   volgendeMaand: string;
@@ -38,6 +40,7 @@ export type DatumTijdTeksten = {
 export const DATUM_TIJD_NL: DatumTijdTeksten = {
   datumVoorbeeld: 'dd/mm/jjjj',
   ongeldigeDatum: 'Vul een geldige datum in, bv. 10/11/2027.',
+  teVroeg: 'Kies {min} of later.',
   kalender: 'Kalender openen',
   vorigeMaand: 'Vorige maand',
   volgendeMaand: 'Volgende maand',
@@ -136,10 +139,12 @@ export type KalenderProps = {
   taal?: string;
   /** Dag die bij het openen de focus krijgt; standaard de gekozen dag of vandaag. */
   begin?: string;
+  /** Vroegste dag die je kan kiezen, "JJJJ-MM-DD"; vroegere dagen staan uit. */
+  min?: string;
 };
 
 /** Maandkalender, maandag eerst. Pijltjes per dag, PageUp/PageDown per maand, Enter kiest. */
-export function Kalender({ gekozen, onKies, teksten, taal = 'nl-BE', begin }: KalenderProps) {
+export function Kalender({ gekozen, onKies, teksten, taal = 'nl-BE', begin, min }: KalenderProps) {
   const t = { ...DATUM_TIJD_NL, ...teksten };
   const [focus, setFocus] = useState(begin || gekozen || vandaagIso());
   const raster = useRef<HTMLDivElement>(null);
@@ -185,6 +190,7 @@ export function Kalender({ gekozen, onKies, teksten, taal = 'nl-BE', begin }: Ka
             aria-label={lang.format(datumVan(d))}
             aria-pressed={d === gekozen}
             aria-current={d === vandaag ? 'date' : undefined}
+            disabled={!!min && d < min}
             className={['md-kalender-dag', d.slice(0, 7) !== maand && 'md-kalender-dag--buiten'].filter(Boolean).join(' ')}
             onClick={() => onKies(d)}
           >
@@ -193,7 +199,7 @@ export function Kalender({ gekozen, onKies, teksten, taal = 'nl-BE', begin }: Ka
         ))}
       </div>
       <div className="md-kies-acties">
-        <button type="button" className="md-knop md-knop--tweede md-knop--klein" onClick={() => onKies(vandaag)}>{t.vandaag}</button>
+        <button type="button" className="md-knop md-knop--tweede md-knop--klein" disabled={!!min && vandaag < min} onClick={() => onKies(vandaag)}>{t.vandaag}</button>
       </div>
     </div>
   );
@@ -330,12 +336,14 @@ export type DatumVeldProps = VeldBasis & {
   onBevestig?: (datum: string) => void;
   /** Een datum in het verleden (geboortedatum): "3/4/85" wordt 1985. */
   verleden?: boolean;
+  /** Vroegste toegelaten dag, "JJJJ-MM-DD" (zoals min bij <input type="date">). */
+  min?: string;
   taal?: string;
 };
 
 /** Datumveld: typen met het cijferklavier of kiezen in de kalender. Geeft "JJJJ-MM-DD" of "". */
 export function DatumVeld({
-  name, value, defaultValue, onChange, onBevestig, verleden, required, disabled, className, id, taal, teksten,
+  name, value, defaultValue, onChange, onBevestig, verleden, min, required, disabled, className, id, taal, teksten,
   'aria-label': ariaLabel, 'aria-describedby': beschreven,
 }: DatumVeldProps) {
   const t = { ...DATUM_TIJD_NL, ...teksten };
@@ -349,12 +357,14 @@ export function DatumVeld({
   const bevestigd = useRef(iso);
   const selecteer = useSelecteerBijFocus(disabled);
   const normaliseer = (s: string) => normaliseerDatum(s, new Date(), { verleden });
-  const geldig = normaliseer(tekst);
+  const gelezen = normaliseer(tekst);
+  const teVroeg = !!gelezen && !!min && gelezen < min;
+  const geldig = teVroeg ? null : gelezen;
 
   const [vorige, setVorige] = useState(iso);
   if (iso !== vorige) {
     setVorige(iso);
-    if (iso !== (geldig ?? '')) setTekst(iso ? toonDatum(iso) : '');
+    if (iso !== (gelezen ?? '')) setTekst(iso ? toonDatum(iso) : '');
   }
 
   function zet(nieuw: string) {
@@ -368,8 +378,8 @@ export function DatumVeld({
   }
 
   useEffect(() => {
-    veld.current?.setCustomValidity(tekst.trim() && !geldig ? t.ongeldigeDatum : '');
-  }, [tekst, geldig, t.ongeldigeDatum]);
+    veld.current?.setCustomValidity(teVroeg ? t.teVroeg.replace('{min}', toonDatum(min!)) : tekst.trim() && !geldig ? t.ongeldigeDatum : '');
+  }, [tekst, geldig, teVroeg, min, t.ongeldigeDatum, t.teVroeg]);
 
   useEffect(() => {
     const formulier = veld.current?.form;
@@ -417,7 +427,7 @@ export function DatumVeld({
       {!disabled && <KiesKnop knopRef={knop} label={t.kalender} open={open} icoon="schema" onClick={() => setOpen(true)} />}
       {open && (
         <KiesVenster label={t.kalender} onSluit={sluit}>
-          <Kalender gekozen={iso} taal={taal} teksten={teksten} onKies={d => {
+          <Kalender gekozen={iso} taal={taal} teksten={teksten} min={min} onKies={d => {
             setTekst(toonDatum(d)); zet(d); bevestig(d); sluit();
           }} />
         </KiesVenster>
@@ -524,6 +534,8 @@ export type DatumTijdVeldProps = Omit<VeldBasis, 'aria-label'> & {
   onChange?: (waarde: string) => void;
   datumLabel?: string;
   tijdLabel?: string;
+  /** Vroegste dag, "JJJJ-MM-DD". */
+  min?: string;
   taal?: string;
 };
 
@@ -532,7 +544,7 @@ export type DatumTijdVeldProps = Omit<VeldBasis, 'aria-label'> & {
  * (lokale tijd) zodra beide geldig zijn, anders "".
  */
 export function DatumTijdVeld({
-  name, value, defaultValue, onChange, required, disabled, className, id, taal, teksten, datumLabel, tijdLabel,
+  name, value, defaultValue, onChange, required, disabled, className, id, taal, teksten, datumLabel, tijdLabel, min,
   'aria-describedby': beschreven,
 }: DatumTijdVeldProps) {
   const [beginDatum = '', beginTijd = ''] = (value ?? defaultValue ?? '').split('T');
@@ -558,7 +570,7 @@ export function DatumTijdVeld({
 
   return (
     <span className={['md-datumtijd', className].filter(Boolean).join(' ')}>
-      <DatumVeld id={id} value={datum} onChange={d => zet(d, tijd)} required={required} disabled={disabled}
+      <DatumVeld id={id} value={datum} onChange={d => zet(d, tijd)} required={required} disabled={disabled} min={min}
         taal={taal} teksten={teksten} aria-label={datumLabel} aria-describedby={beschreven} />
       <TijdVeld value={tijd} onChange={u => zet(datum, u)} required={required} disabled={disabled}
         teksten={teksten} aria-label={tijdLabel} aria-describedby={beschreven} />

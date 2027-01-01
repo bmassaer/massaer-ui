@@ -71,3 +71,16 @@ describe('TijdVeld en DatumTijdVeld', () => {
     expect((container.querySelector('input[name=wanneer]') as HTMLInputElement).value).toBe('2027-03-05T14:15');
   });
 });
+
+describe('min', () => {
+  it('vroegere dagen staan uit en een te vroege getypte datum is ongeldig', async () => {
+    render(<DatumVeld aria-label="Datum" min="2027-03-10" />);
+    const veld = screen.getByLabelText('Datum') as HTMLInputElement;
+    await userEvent.type(veld, '05032027');
+    expect(veld.value).toBe('05/03/2027');
+    expect(veld.validationMessage).toBe('Kies 10/03/2027 of later.');
+    await userEvent.click(screen.getByRole('button', { name: 'Kalender openen' }));
+    expect((document.querySelector('[data-dag="2027-03-09"]') as HTMLButtonElement).disabled).toBe(true);
+    expect((document.querySelector('[data-dag="2027-03-10"]') as HTMLButtonElement).disabled).toBe(false);
+  });
+});
