@@ -9,6 +9,7 @@ Gedeelde vorm, gedrag en iconen voor de apps van Massaer Digital: **Shifora**, *
 - **Verwijderen is altijd een vuilbakje** zonder tekst, met de naam in `aria-label` en `title`. Enkel de ja-knop in het bevestigingsvenster heeft tekst.
 - **Bevestigen gebeurt nooit met `confirm()`** van de browser. Sommige browsers geven daar stil "nee" terug, waardoor de klik niets deed. Gebruik `BevestigKnop` of `VerwijderKnop`.
 - **Geen vertaalbibliotheek in het pakket.** Teksten gaan als props mee (standaard in het Nederlands), zodat next-intl (Shifora), eigen labels (Zendbrief) en enkel NL (Zendpost) allemaal werken.
+- **Kiezen gebeurt waar het kan met kaartjes** (Bart, 1 januari 2027), niet met keuzerondjes of een kleine keuzelijst: `KeuzeKaarten` om een waarde te kiezen, `VervolgKaarten` om eerst te kiezen wat je wil doen en dan pas een formulier te zien. Een lange lijst (collega's, landen) blijft een keuzelijst of zoekveld.
 - Kop, menu en paginalay-out worden bewust **niet** gedeeld. Daar zit de eigenheid van elke app.
 
 ## Inhoud
@@ -24,6 +25,13 @@ Gedeelde vorm, gedrag en iconen voor de apps van Massaer Digital: **Shifora**, *
 | `VerwijderKnop` | rood vuilbakje; met `vraag` eerst een bevestigingsvenster, zonder `vraag` meteen `onKlik` |
 | `BevestigBron` + `useBevestig()` | één bevestigingsvenster voor de hele app, als vervanger van `confirm()`: `if (await bevestig({ vraag, gevaar: true })) …`. Zonder bron valt het terug op `confirm()`. |
 | `useBevestigFormulier()` | voor `onSubmit`: houdt het versturen tegen, vraagt, en verstuurt na ja opnieuw met dezelfde knop |
+| `KeuzeKaarten` | kaartjes in plaats van keuzerondjes: één keuze (`radiogroup`, pijltjestoetsen) of `meerdere`; `titel`, `uitleg`, `icoon`, eigen `kleur` per kaartje; `naam` zet een verborgen veld voor een `<form>` |
+| `VervolgKaarten` | kaartjes onder elkaar; een klik opent de vervolgstap (formulier) eronder; `actie` voor een knop naast het kaartje |
+| `Melding` | pop-up na een actie: gewoon verdwijnt na 5 s, een fout blijft; `wisParameters` haalt `?ok=`/`?fout=` uit het adres |
+| `Tabs` | tabrij met onderlijn, als links; `teller` per tab; `link` voor `next/link`; ook in een servercomponent |
+| `KopieerKnop`, `KopieerVeld` | naar het klembord met even "Gekopieerd"; het veld is alleen-lezen en selecteert alles bij een klik |
+| `Schakelaar` | aan/uit (`role="switch"`), met `onWissel` of als submitknop in een formulier |
+| `Veld` | naam, invoer, uitleg en fout van een formulierveld, met de juiste `id`/`aria-describedby`/`aria-invalid` |
 
 ## Gebruik in een app
 

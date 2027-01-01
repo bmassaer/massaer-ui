@@ -45,4 +45,21 @@
   --md-lettertype: inherit;
   --md-lettertype-titel: inherit;
   --md-icoon-lijn: 2;      /* lijndikte van de iconen */
+
+  /* Kaartjes, melding, velden */
+  --md-kaart-schaduw: none;
+  --md-kaart-schaduw-hoog: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --md-melding-schaduw: 0 10px 30px rgba(0, 0, 0, 0.18);
+  --md-melding-boven: 1rem;                /* afstand tot de bovenkant (bv. onder een vaste kopbalk) */
+
+  /* Optionele tokens. Ze staan bewust niet hierboven ingevuld: een token dat naar een ander token
+     verwijst, wordt op :root berekend en volgt dan het thema van de app niet meer. De componenten
+     vallen terug op de waarde tussen haakjes; vul ze in je thema in om af te wijken.
+     --md-kaart-vlak: (var(--md-vlak))                  vlak van een kaartje
+     --md-kaart-rand: (var(--md-rand))
+     --md-kaart-hover: (var(--md-kaart-vlak))           vlak onder de muis
+     --md-kaart-gekozen-rand: (var(--md-accent))        rand, vinkje en tint van een gekozen kaartje
+     --md-vervolgstap: (var(--md-vlak-alt))             vlak onder een gekozen vervolgkaartje
+     --md-invoer-vlak: (var(--md-vlak))                 vlak van een invoerveld
+     --md-kaart-kleur: (geen)                           zet een kaartje zelf, met de prop kleur */
 }

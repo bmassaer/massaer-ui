@@ -8,6 +8,10 @@
   --md-vlak: #ffffff; --md-vlak-alt: #ebf3ed;
   --md-hoek: 12px; --md-hoek-knop: 9999px; --md-icoon-lijn: 1.75;
   --md-lettertype: Inter, Arial, Helvetica, sans-serif; --md-lettertype-titel: var(--md-lettertype);
+  --md-kaart-vlak: #eaf5ed; --md-kaart-hover: #ddefe3; --md-kaart-rand: #cfe5d6; --md-kaart-gekozen-rand: #b45309;
+  --md-kaart-schaduw: 0 1px 2px rgb(16 40 24 / 0.06), 0 6px 16px -10px rgb(16 40 24 / 0.22);
+  --md-kaart-schaduw-hoog: 0 2px 4px rgb(16 40 24 / 0.07), 0 12px 24px -12px rgb(16 40 24 / 0.3);
+  --md-vervolgstap: #fdf8d8;
   --pagina: #f6f8f5;
 }
 .thema-shifora.donker {
@@ -15,5 +19,9 @@
   --md-gevaar-hover: #d0473a; --md-gevaar-inkt: #f08a7e;
   --md-tekst: #eef2ec; --md-tekst-zacht: #9aa99e; --md-rand: #2a3e31;
   --md-vlak: #0f1b14; --md-vlak-alt: #182a20;
+  --md-kaart-vlak: #1a3024; --md-kaart-hover: #22402f; --md-kaart-rand: #2d4d3a; --md-kaart-gekozen-rand: #d6fb4d;
+  --md-kaart-schaduw: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 18px -12px rgb(0 0 0 / 0.7);
+  --md-kaart-schaduw-hoog: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 14px 26px -12px rgb(0 0 0 / 0.8);
+  --md-vervolgstap: #0f1b14;
   --pagina: #0f1b14;
 }

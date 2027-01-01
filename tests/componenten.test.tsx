@@ -79,6 +79,7 @@ describe('css', () => {
   it('elke token in componenten.css bestaat in tokens.css', () => {
     const tokens = readFileSync('css/tokens.css', 'utf8');
     const gebruikt = new Set(readFileSync('css/componenten.css', 'utf8').match(/--md-[a-z-]+/g));
+    // een optioneel token staat in het commentaar van tokens.css, ook met een dubbelpunt
     for (const t of gebruikt as Set<string>) expect(tokens, t).toContain(`${t}:`);
   });
 });
