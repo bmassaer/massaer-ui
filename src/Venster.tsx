@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from 'react';
 import { IcoonKnop } from './Knop.js';
 
-export type VensterProps = {
+export type VensterProps = Omit<ComponentProps<'dialog'>, 'open' | 'title' | 'children'> & {
   open: boolean;
   /** Wordt opgeroepen bij Esc, een klik naast het venster of de sluitknop. */
   onSluit: () => void;
@@ -18,8 +18,9 @@ export type VensterProps = {
 /**
  * Modaal venster op <dialog> (Esc, focus en achtergrond regelt de browser). Gestuurd met open/onSluit.
  * Staat het venster in een <form>, dan verstuurt een submitknop erin dat formulier.
+ * Andere eigenschappen (aria-label, onSubmit, onKeyDown…) gaan door naar de <dialog>.
  */
-export function Venster({ open, onSluit, titel, sluitLabel, breed, className, children }: VensterProps) {
+export function Venster({ open, onSluit, titel, sluitLabel, breed, className, children, onClick, onCancel, onClose, ...rest }: VensterProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titelId = useId();
 
@@ -32,12 +33,13 @@ export function Venster({ open, onSluit, titel, sluitLabel, breed, className, ch
 
   return (
     <dialog
+      aria-labelledby={titel ? titelId : undefined}
+      {...rest}
       ref={ref}
       className={['md-venster', breed && 'md-venster--breed', className].filter(Boolean).join(' ')}
-      aria-labelledby={titel ? titelId : undefined}
-      onClose={() => { if (open) onSluit(); }}
-      onCancel={e => { e.preventDefault(); onSluit(); }}
-      onClick={e => { if (e.target === ref.current) onSluit(); }}
+      onClose={e => { onClose?.(e); if (open) onSluit(); }}
+      onCancel={e => { onCancel?.(e); e.preventDefault(); onSluit(); }}
+      onClick={e => { onClick?.(e); if (e.target === ref.current) onSluit(); }}
     >
       {(titel || sluitLabel) && (
         <div className="md-venster-kop">

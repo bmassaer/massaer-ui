@@ -105,3 +105,18 @@ describe('Tabs, Schakelaar, Veld, KopieerKnop', () => {
     expect(screen.getByRole('button').textContent).toBe('Gekopieerd');
   });
 });
+
+describe('Venster', () => {
+  it('geeft andere eigenschappen door en roept eigen klikken eerst op', async () => {
+    const { Venster } = await import('../src');
+    const klik = vi.fn();
+    const sluit = vi.fn();
+    render(<Venster open onSluit={sluit} aria-label="Gegevens" onClick={klik} data-test="x"><p>Inhoud</p></Venster>);
+    const d = document.querySelector('dialog')!;
+    expect(d.getAttribute('aria-label')).toBe('Gegevens');
+    expect(d.getAttribute('data-test')).toBe('x');
+    d.click();
+    expect(klik).toHaveBeenCalled();
+    expect(sluit).toHaveBeenCalled();
+  });
+});
