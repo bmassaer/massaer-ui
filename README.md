@@ -33,7 +33,7 @@ Gedeelde vorm, gedrag en iconen voor de apps van Massaer Digital: **Shifora**, *
 | `Tabs` | tabrij met onderlijn, als links; `teller` per tab; `link` voor `next/link`; ook in een servercomponent |
 | `KopieerKnop`, `KopieerVeld` | naar het klembord met even "Gekopieerd"; het veld is alleen-lezen en selecteert alles bij een klik |
 | `Schakelaar` | aan/uit (`role="switch"`), met `onWissel` of als submitknop in een formulier |
-| `DatumVeld`, `TijdVeld`, `DatumTijdVeld` | datum of uur invullen (Bart, 1 januari 2027, uit Shifora): typen met het cijferklavier (`1011` → 10/11/2027, `1730` → 17:30) of kiezen met het knopje rechts in het kader: een kalender (maandag eerst) of een klok. Het formulier krijgt `JJJJ-MM-DD`, `HH:MM` of `JJJJ-MM-DDTHH:MM`. Teksten via `teksten` (standaard `DATUM_TIJD_NL`), taal van de maandnamen via `taal`. Ook los: `Kalender`, `Klok`. |
+| `DatumVeld`, `TijdVeld`, `DatumTijdVeld` | datum of uur invullen (Bart, 1 januari 2027, uit Shifora): typen met het cijferklavier (`1011` → 10/11/2027, `1730` → 17:30) of kiezen met het knopje rechts in het kader: een kalender (maandag eerst) of een klok. Het formulier krijgt `JJJJ-MM-DD`, `HH:MM` of `JJJJ-MM-DDTHH:MM`. Met `scheiding="-"` toont het veld 10-11-2027 in plaats van 10/11/2027. Teksten via `teksten` (standaard `DATUM_TIJD_NL`), taal van de maandnamen via `taal`. Ook los: `Kalender`, `Klok`. |
 | `Veld` | naam, invoer, uitleg en fout van een formulierveld, met de juiste `id`/`aria-describedby`/`aria-invalid` |
 
 ## Gebruik in een app

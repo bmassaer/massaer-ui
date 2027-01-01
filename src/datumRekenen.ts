@@ -49,10 +49,13 @@ export function normaliseerDatum(
   return d.toISOString().slice(0, 10);
 }
 
-// "2026-11-10" → "10/11/2026", zoals het veld het na het verlaten toont.
-export function toonDatum(iso: string): string {
+// Teken tussen dag, maand en jaar in het veld: "/" (standaard), "-" of ".".
+export type DatumScheiding = "/" | "-" | ".";
+
+// "2026-11-10" → "10/11/2026" (of "10-11-2026"), zoals het veld het na het verlaten toont.
+export function toonDatum(iso: string, scheiding: DatumScheiding = "/"): string {
   const [j, m, d] = iso.split("-");
-  return `${d}/${m}/${j}`;
+  return `${d}${scheiding}${m}${scheiding}${j}`;
 }
 
 // Typt iemand enkel cijfers, dan zet het veld zelf de schuine strepen: "12"
@@ -60,8 +63,12 @@ export function toonDatum(iso: string): string {
 // 2026, Bart: op de gsm kon hij geen dd/mm/jj typen, want het cijferklavier van
 // een iPhone heeft geen schuine streep). Wissen laat het veld met rust, en een
 // zelf getypte streep na een aangevulde valt weg.
-export function maskeerDatum(nieuw: string, oud: string): string {
+export function maskeerDatum(nieuw: string, oud: string, scheiding: DatumScheiding = "/"): string {
   if (nieuw.length <= oud.length) return nieuw;
+  if (scheiding !== "/") {
+    const naar = (t: string) => t.split(scheiding).join("/");
+    return maskeerDatum(naar(nieuw), naar(oud)).split("/").join(scheiding);
+  }
   const schoon = nieuw.replace(/\/{2,}/g, "/");
   if (/^\d{3,8}$/.test(schoon)) {
     const [d, m, j] = [schoon.slice(0, 2), schoon.slice(2, 4), schoon.slice(4)];

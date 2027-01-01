@@ -6,7 +6,7 @@ import { Icoon, type IcoonNaam } from './Icoon.js';
 import { IcoonKnop } from './Knop.js';
 import {
   datumVan, maandRaster, maskeerDatum, normaliseerDatum, normaliseerTijd, overschrijfDatum, overschrijfTijd,
-  plusDagen, plusMaanden, toonDatum, vandaagIso,
+  plusDagen, plusMaanden, toonDatum, vandaagIso, type DatumScheiding,
 } from './datumRekenen.js';
 
 // Eén manier om een datum of een uur in te vullen in alle apps (Bart, 1 januari 2027), overgenomen uit
@@ -338,19 +338,27 @@ export type DatumVeldProps = VeldBasis & {
   verleden?: boolean;
   /** Vroegste toegelaten dag, "JJJJ-MM-DD" (zoals min bij <input type="date">). */
   min?: string;
+  /** Teken tussen dag, maand en jaar: "/" (standaard), "-" of ".". */
+  scheiding?: DatumScheiding;
   taal?: string;
 };
 
 /** Datumveld: typen met het cijferklavier of kiezen in de kalender. Geeft "JJJJ-MM-DD" of "". */
 export function DatumVeld({
-  name, value, defaultValue, onChange, onBevestig, verleden, min, required, disabled, className, id, taal, teksten,
+  name, value, defaultValue, onChange, onBevestig, verleden, min, scheiding = '/', required, disabled, className, id, taal, teksten,
   'aria-label': ariaLabel, 'aria-describedby': beschreven,
 }: DatumVeldProps) {
-  const t = { ...DATUM_TIJD_NL, ...teksten };
+  const basis = { ...DATUM_TIJD_NL, ...teksten };
+  // Het voorbeeld en de foutmelding tonen hetzelfde scheidingsteken als het veld.
+  const t = scheiding === '/' ? basis : {
+    ...basis,
+    datumVoorbeeld: basis.datumVoorbeeld.split('/').join(scheiding),
+    ongeldigeDatum: basis.ongeldigeDatum.replace(/(\d)\/(\d)/g, `$1${scheiding}$2`).replace(/(\d)\/(\d)/g, `$1${scheiding}$2`),
+  };
   const gestuurd = value !== undefined;
   const [eigen, setEigen] = useState(defaultValue ?? '');
   const iso = gestuurd ? value : eigen;
-  const [tekst, setTekst] = useState(iso ? toonDatum(iso) : '');
+  const [tekst, setTekst] = useState(iso ? toonDatum(iso, scheiding) : '');
   const [open, setOpen] = useState(false);
   const veld = useRef<HTMLInputElement>(null);
   const knop = useRef<HTMLButtonElement>(null);
@@ -364,7 +372,7 @@ export function DatumVeld({
   const [vorige, setVorige] = useState(iso);
   if (iso !== vorige) {
     setVorige(iso);
-    if (iso !== (gelezen ?? '')) setTekst(iso ? toonDatum(iso) : '');
+    if (iso !== (gelezen ?? '')) setTekst(iso ? toonDatum(iso, scheiding) : '');
   }
 
   function zet(nieuw: string) {
@@ -378,13 +386,13 @@ export function DatumVeld({
   }
 
   useEffect(() => {
-    veld.current?.setCustomValidity(teVroeg ? t.teVroeg.replace('{min}', toonDatum(min!)) : tekst.trim() && !geldig ? t.ongeldigeDatum : '');
+    veld.current?.setCustomValidity(teVroeg ? t.teVroeg.replace('{min}', toonDatum(min!, scheiding)) : tekst.trim() && !geldig ? t.ongeldigeDatum : '');
   }, [tekst, geldig, teVroeg, min, t.ongeldigeDatum, t.teVroeg]);
 
   useEffect(() => {
     const formulier = veld.current?.form;
     if (!formulier || gestuurd) return;
-    const terug = () => { const b = defaultValue ?? ''; setEigen(b); setTekst(b ? toonDatum(b) : ''); bevestigd.current = b; };
+    const terug = () => { const b = defaultValue ?? ''; setEigen(b); setTekst(b ? toonDatum(b, scheiding) : ''); bevestigd.current = b; };
     formulier.addEventListener('reset', terug);
     return () => formulier.removeEventListener('reset', terug);
   }, [gestuurd, defaultValue]);
@@ -414,12 +422,12 @@ export function DatumVeld({
         {...selecteer}
         onChange={e => {
           const v = e.target;
-          const nieuw = maskeerDatum(overschrijfDatum(v.value, tekst, v.selectionStart ?? v.value.length), tekst);
+          const nieuw = maskeerDatum(overschrijfDatum(v.value, tekst, v.selectionStart ?? v.value.length), tekst, scheiding);
           setTekst(nieuw);
           zet(normaliseer(nieuw) ?? '');
         }}
         onBlur={() => {
-          if (geldig) setTekst(toonDatum(geldig));
+          if (geldig) setTekst(toonDatum(geldig, scheiding));
           if (geldig || !tekst.trim()) bevestig(geldig ?? '');
         }}
         className="md-invoer-vakje"
@@ -428,7 +436,7 @@ export function DatumVeld({
       {open && (
         <KiesVenster label={t.kalender} onSluit={sluit}>
           <Kalender gekozen={iso} taal={taal} teksten={teksten} min={min} onKies={d => {
-            setTekst(toonDatum(d)); zet(d); bevestig(d); sluit();
+            setTekst(toonDatum(d, scheiding)); zet(d); bevestig(d); sluit();
           }} />
         </KiesVenster>
       )}
@@ -536,6 +544,7 @@ export type DatumTijdVeldProps = Omit<VeldBasis, 'aria-label'> & {
   tijdLabel?: string;
   /** Vroegste dag, "JJJJ-MM-DD". */
   min?: string;
+  scheiding?: DatumScheiding;
   taal?: string;
 };
 
@@ -544,7 +553,7 @@ export type DatumTijdVeldProps = Omit<VeldBasis, 'aria-label'> & {
  * (lokale tijd) zodra beide geldig zijn, anders "".
  */
 export function DatumTijdVeld({
-  name, value, defaultValue, onChange, required, disabled, className, id, taal, teksten, datumLabel, tijdLabel, min,
+  name, value, defaultValue, onChange, required, disabled, className, id, taal, teksten, datumLabel, tijdLabel, min, scheiding,
   'aria-describedby': beschreven,
 }: DatumTijdVeldProps) {
   const [beginDatum = '', beginTijd = ''] = (value ?? defaultValue ?? '').split('T');
@@ -570,7 +579,7 @@ export function DatumTijdVeld({
 
   return (
     <span className={['md-datumtijd', className].filter(Boolean).join(' ')}>
-      <DatumVeld id={id} value={datum} onChange={d => zet(d, tijd)} required={required} disabled={disabled} min={min}
+      <DatumVeld id={id} value={datum} onChange={d => zet(d, tijd)} required={required} disabled={disabled} min={min} scheiding={scheiding}
         taal={taal} teksten={teksten} aria-label={datumLabel} aria-describedby={beschreven} />
       <TijdVeld value={tijd} onChange={u => zet(datum, u)} required={required} disabled={disabled}
         teksten={teksten} aria-label={tijdLabel} aria-describedby={beschreven} />

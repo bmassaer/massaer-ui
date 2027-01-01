@@ -84,3 +84,17 @@ describe('min', () => {
     expect((document.querySelector('[data-dag="2027-03-10"]') as HTMLButtonElement).disabled).toBe(false);
   });
 });
+
+describe('scheiding', () => {
+  it('toont en maskeert met streepjes', async () => {
+    render(<DatumVeld aria-label="Datum" scheiding="-" defaultValue="2027-03-15" />);
+    const veld = screen.getByLabelText('Datum') as HTMLInputElement;
+    expect(veld.value).toBe('15-03-2027');
+    expect(veld.placeholder).toBe('dd-mm-jjjj');
+    await userEvent.clear(veld);
+    await userEvent.type(veld, '1011');
+    expect(veld.value).toBe('10-11-');
+    await userEvent.type(veld, '2027');
+    expect(veld.value).toBe('10-11-2027');
+  });
+});

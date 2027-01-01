@@ -12,4 +12,4 @@ export { KopieerKnop, KopieerVeld, type KopieerKnopProps, type KopieerVeldProps 
 export { Schakelaar, type SchakelaarProps } from './Schakelaar.js';
 export { Veld, type VeldProps } from './Veld.js';
 export { DatumVeld, TijdVeld, DatumTijdVeld, Kalender, Klok, DATUM_TIJD_NL, type DatumVeldProps, type TijdVeldProps, type DatumTijdVeldProps, type KalenderProps, type KlokProps, type DatumTijdTeksten } from './DatumTijd.js';
-export { normaliseerDatum, toonDatum, normaliseerTijd, plusDagen, plusMaanden, vandaagIso } from './datumRekenen.js';
+export { normaliseerDatum, toonDatum, normaliseerTijd, plusDagen, plusMaanden, vandaagIso, type DatumScheiding } from './datumRekenen.js';
