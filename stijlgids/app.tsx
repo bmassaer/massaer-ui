@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BevestigKnop, ICOONNAMEN, ALIASSEN, Icoon, IcoonKnop, KeuzeKaarten, Knop, KopieerVeld, Melding, Schakelaar, Tabs, Veld, VerwijderKnop, VervolgKaarten, type KnopSoort } from '../src';
+import { DatumTijdVeld, DatumVeld, TijdVeld, BevestigKnop, ICOONNAMEN, ALIASSEN, Icoon, IcoonKnop, KeuzeKaarten, Knop, KopieerVeld, Melding, Schakelaar, Tabs, Veld, VerwijderKnop, VervolgKaarten, type KnopSoort } from '../src';
 
 const THEMAS: { klasse: string; naam: string; annuleerSoort?: KnopSoort }[] = [
   // Shifora: Annuleren is rood (huisregel)
@@ -67,6 +67,13 @@ function Kolom({ klasse, naam, annuleerSoort }: { klasse: string; naam: string; 
         { id: 'weg', titel: 'Een shift weggeven', uitleg: 'Zonder iets terug', icoon: 'pijl', vervolg: <p style={{ margin: 0 }}>Formulier…</p>,
           actie: <Knop soort="tweede" maat="klein">Leeg indienen</Knop> },
       ]} />
+
+      <h3>Datum en uur</h3>
+      <div className="rij">
+        <DatumVeld aria-label="Datum" defaultValue="2027-01-15" />
+        <TijdVeld aria-label="Uur" defaultValue="17:30" />
+      </div>
+      <DatumTijdVeld datumLabel="Verzenddag" tijdLabel="Verzenduur" defaultValue="2027-02-01T09:00" />
 
       <h3>Tabs</h3>
       <Tabs label="Wissels" actief="overzicht" tabs={[

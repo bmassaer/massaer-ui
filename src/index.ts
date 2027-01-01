@@ -11,3 +11,5 @@ export { Tabs, type Tab, type TabsProps } from './Tabs.js';
 export { KopieerKnop, KopieerVeld, type KopieerKnopProps, type KopieerVeldProps } from './Kopieer.js';
 export { Schakelaar, type SchakelaarProps } from './Schakelaar.js';
 export { Veld, type VeldProps } from './Veld.js';
+export { DatumVeld, TijdVeld, DatumTijdVeld, Kalender, Klok, DATUM_TIJD_NL, type DatumVeldProps, type TijdVeldProps, type DatumTijdVeldProps, type KalenderProps, type KlokProps, type DatumTijdTeksten } from './DatumTijd.js';
+export { normaliseerDatum, toonDatum, normaliseerTijd, plusDagen, plusMaanden, vandaagIso } from './datumRekenen.js';

@@ -10,6 +10,7 @@ Gedeelde vorm, gedrag en iconen voor de apps van Massaer Digital: **Shifora**, *
 - **Bevestigen gebeurt nooit met `confirm()`** van de browser. Sommige browsers geven daar stil "nee" terug, waardoor de klik niets deed. Gebruik `BevestigKnop` of `VerwijderKnop`.
 - **Geen vertaalbibliotheek in het pakket.** Teksten gaan als props mee (standaard in het Nederlands), zodat next-intl (Shifora), eigen labels (Zendbrief) en enkel NL (Zendpost) allemaal werken.
 - **Kiezen gebeurt waar het kan met kaartjes** (Bart, 1 januari 2027), niet met keuzerondjes of een kleine keuzelijst: `KeuzeKaarten` om een waarde te kiezen, `VervolgKaarten` om eerst te kiezen wat je wil doen en dan pas een formulier te zien. Een lange lijst (collega's, landen) blijft een keuzelijst of zoekveld.
+- **Nooit een kale `<input type="date">`, `time` of `datetime-local`**: gebruik `DatumVeld`, `TijdVeld` of `DatumTijdVeld` (op een laptop is de kiezer van de browser piepklein, op sommige gsm's kan je het uur niet wijzigen).
 - **Computer en gsm** hebben een vast icoon: `computer` (alias `pc`, `scherm`) en `gsm`, bv. in een wissel "Voorbeeld op computer / gsm".
 - Kop, menu en paginalay-out worden bewust **niet** gedeeld. Daar zit de eigenheid van elke app.
 
@@ -32,6 +33,7 @@ Gedeelde vorm, gedrag en iconen voor de apps van Massaer Digital: **Shifora**, *
 | `Tabs` | tabrij met onderlijn, als links; `teller` per tab; `link` voor `next/link`; ook in een servercomponent |
 | `KopieerKnop`, `KopieerVeld` | naar het klembord met even "Gekopieerd"; het veld is alleen-lezen en selecteert alles bij een klik |
 | `Schakelaar` | aan/uit (`role="switch"`), met `onWissel` of als submitknop in een formulier |
+| `DatumVeld`, `TijdVeld`, `DatumTijdVeld` | datum of uur invullen (Bart, 1 januari 2027, uit Shifora): typen met het cijferklavier (`1011` → 10/11/2027, `1730` → 17:30) of kiezen met het knopje rechts in het kader: een kalender (maandag eerst) of een klok. Het formulier krijgt `JJJJ-MM-DD`, `HH:MM` of `JJJJ-MM-DDTHH:MM`. Teksten via `teksten` (standaard `DATUM_TIJD_NL`), taal van de maandnamen via `taal`. Ook los: `Kalender`, `Klok`. |
 | `Veld` | naam, invoer, uitleg en fout van een formulierveld, met de juiste `id`/`aria-describedby`/`aria-invalid` |
 
 ## Gebruik in een app

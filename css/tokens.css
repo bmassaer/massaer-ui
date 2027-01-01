@@ -60,6 +60,6 @@
      --md-kaart-hover: (var(--md-kaart-vlak))           vlak onder de muis
      --md-kaart-gekozen-rand: (var(--md-accent))        rand, vinkje en tint van een gekozen kaartje
      --md-vervolgstap: (var(--md-vlak-alt))             vlak onder een gekozen vervolgkaartje
-     --md-invoer-vlak: (var(--md-vlak))                 vlak van een invoerveld
+     --md-invoer-vlak: (var(--md-vlak))                 vlak van een invoerveld (ook datum en tijd)
      --md-kaart-kleur: (geen)                           zet een kaartje zelf, met de prop kleur */
 }
